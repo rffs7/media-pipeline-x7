@@ -1,0 +1,52 @@
+name: ci
+on:
+  workflow_dispatch:
+    inputs:
+      projeto:
+        description: "Pasta do projeto no repo (contem hyperframes/)"
+        required: true
+        default: "projeto"
+      duracao:
+        description: "Duracao total em segundos"
+        required: true
+      bloco:
+        description: "Segundos por bloco"
+        required: false
+        default: "35"
+      workers:
+        description: "Workers do HyperFrames"
+        required: false
+        default: "2"
+concurrency:
+  group: render-fila-unica
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+      HYPERFRAMES_NO_UPDATE_CHECK: "1"
+      HYPERFRAMES_NO_AUTO_INSTALL: "1"
+      HYPERFRAMES_SKIP_SKILLS: "1"
+      PRODUCER_PAGE_UNRESPONSIVE_TIMEOUT_MS: "240000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: setup
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm install --no-save hyperframes@0.10.43
+          npx hyperframes browser ensure || true
+      - name: build
+        run: |
+          bash scripts/run.sh "${{ inputs.projeto }}" "${{ inputs.duracao }}" "${{ inputs.bloco }}" "${{ inputs.workers }}"
+      - name: artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-final
+          path: saida/final.mp4
+          retention-days: 7
