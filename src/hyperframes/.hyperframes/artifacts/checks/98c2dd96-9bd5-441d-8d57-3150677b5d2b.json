@@ -1,5 +1,5 @@
 {
-  "ok": true,
+  "ok": false,
   "strict": false,
   "browserSkipped": false,
   "lint": {
@@ -11,10 +11,10 @@
       {
         "code": "composition_file_too_large",
         "severity": "warning",
-        "message": "This HTML composition file has 699 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "message": "This HTML composition file has 711 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
-        "sourceFile": "/home/hatch/workspace/projeto-perfis-dark/prova-10s/hyperframes/index.html",
+        "sourceFile": "/home/hatch/workspace/projeto-perfis-dark/golpe-tarefa-celular/hyperframes/index.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -28,22 +28,38 @@
     "filesScanned": 1
   },
   "runtime": {
-    "ok": true,
-    "errorCount": 0,
+    "ok": false,
+    "errorCount": 1,
     "warningCount": 0,
     "infoCount": 0,
-    "findings": []
+    "findings": [
+      {
+        "code": "check_runtime_failure",
+        "severity": "error",
+        "message": "Check stopped before finishing (SIGTERM).",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
   },
   "layout": {
     "ok": true,
     "errorCount": 0,
-    "warningCount": 1,
+    "warningCount": 2,
     "infoCount": 0,
     "findings": [
       {
         "code": "canvas_content_at_edge",
         "severity": "warning",
-        "time": 0.6,
+        "time": 5.309,
         "selector": "#gl > canvas:nth-of-type(1)",
         "message": "Canvas content touches the frame edge (left, right).",
         "rect": {
@@ -74,37 +90,70 @@
           "width": 1080,
           "height": 1920
         },
-        "firstSeen": 0.6,
-        "lastSeen": 9.6,
-        "occurrences": 5,
+        "firstSeen": 5.309,
+        "lastSeen": 95.537,
+        "occurrences": 10,
         "heldMs": 0,
         "times": [
-          0.6,
-          1.8,
-          2.9,
-          6.9,
-          9.6
+          5.309,
+          15.928,
+          26.547,
+          37.166,
+          47.785,
+          58.404,
+          69.023,
+          79.642,
+          90.261,
+          95.537
+        ]
+      },
+      {
+        "selector": "[data-start=\"35.750\"]",
+        "dataAttributes": {
+          "data-start": "35.750",
+          "data-duration": "1.700",
+          "data-track-index": "55"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 110.3,
+          "y": 445,
+          "width": 319.4,
+          "height": 116
+        },
+        "time": 37.166,
+        "rect": {
+          "left": 110.3,
+          "top": 445,
+          "right": 429.7,
+          "bottom": 561,
+          "width": 319.4,
+          "height": 116
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "R$ 100",
+        "message": "<div> \"R$ 100\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 37.166,
+        "lastSeen": 37.166,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.166
         ]
       }
     ],
-    "duration": 10.269,
-    "samples": [
-      0.6,
-      1.8,
-      2.9,
-      4.297,
-      6.9,
-      9.6
-    ],
+    "duration": 0,
+    "samples": [],
     "transitionSamples": [],
     "transitionSamplesDropped": 0,
     "tolerance": 2,
-    "totalIssueCount": 1,
+    "totalIssueCount": 2,
     "truncated": false,
     "faceCheck": {
-      "ran": true,
-      "candidates": 0,
-      "faces": 0
+      "ran": false,
+      "reason": "the check stopped before looking for faces under text"
     }
   },
   "motion": {
@@ -122,10 +171,10 @@
     "warningCount": 0,
     "infoCount": 0,
     "findings": [],
-    "enabled": false,
+    "enabled": true,
     "samples": [],
-    "checked": 0,
-    "passed": 0
+    "checked": 6,
+    "passed": 6
   },
   "craft": {
     "ok": true,
