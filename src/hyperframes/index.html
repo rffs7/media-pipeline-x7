@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=1080, height=1920" />
 <script src="assets/gsap.min.js"></script>
 <style>
+  @font-face { font-family:"MontserratExtraBold"; src:url("assets/font-display.ttf") format("truetype"); font-weight:900; font-style:italic; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:1080px; height:1920px; overflow:hidden; background:#87c5eb; font-family:"DejaVu Sans", Arial, sans-serif; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#87c5eb; font-family:"MontserratExtraBold","DejaVu Sans", Arial, sans-serif; }
   #root { width:100%; height:100%; position:relative; }
   .clip { position:absolute; }
   #gl { inset:0; }
@@ -16,28 +17,29 @@
      abaixo de y=840. bottom:682px poe a base em y=1238; left:45.5% mantem a
      palavra mais larga fora do trilho de acoes da direita. Enquadramento 3D
      recuado/erguido p/ a legenda ficar sobre o chao, sem tapar pes/acao. */
-  .caption { z-index:30; left:45.5%; transform:translateX(-50%); bottom:682px; max-width:660px; text-align:center;
-    font-size:72px; font-style:italic; font-weight:900; color:#fff; white-space:nowrap;
-    text-shadow:-4px -4px 0 #111,4px -4px 0 #111,-4px 4px 0 #111,4px 4px 0 #111,0 7px 0 rgba(0,0,0,.45); }
+  .caption { z-index:30; left:45.5%; transform:translateX(-50%); bottom:682px; max-width:680px; text-align:center;
+    font-family:"MontserratExtraBold","DejaVu Sans",Arial,sans-serif; font-size:86px; font-style:italic; font-weight:900;
+    letter-spacing:0.5px; color:#fff; white-space:nowrap; -webkit-text-stroke:3px #111;
+    text-shadow:-4px -4px 0 #111,4px -4px 0 #111,-4px 4px 0 #111,4px 4px 0 #111,0 8px 0 rgba(0,0,0,.5); }
   .caption .kw { color:#ffd166; }
-  .insert { z-index:29; left:36%; transform:translateX(-50%); top:300px; text-align:center;
-    font-size:96px; font-style:italic; font-weight:900; color:#ffd166; white-space:nowrap;
-    text-shadow:-5px -5px 0 #111,5px -5px 0 #111,-5px 5px 0 #111,5px 5px 0 #111,0 8px 0 rgba(0,0,0,.45); }
+  .insert { z-index:29; left:40%; transform:translateX(-50%); top:430px; text-align:center;
+    font-family:"MontserratExtraBold","DejaVu Sans",Arial,sans-serif; font-size:112px; font-style:italic; font-weight:900;
+    letter-spacing:1px; color:#ffd166; white-space:nowrap; -webkit-text-stroke:4px #111;
+    text-shadow:-5px -5px 0 #111,5px -5px 0 #111,-5px 5px 0 #111,5px 5px 0 #111,0 9px 0 rgba(0,0,0,.5); }
   .insert.small { font-size:72px; top:330px; }
-  .insert { top:445px; }
-  .insert.left { left:25%; }
+  .insert { top:430px; }
+  .insert.left { left:27%; top:300px; }
   .insert.mid { left:24%; font-size:68px; }
-  .insert.low { left:23%; top:300px; font-size:64px; } .insert.low2 { left:33%; top:540px; font-size:74px; }
+  .insert.low { left:24%; top:300px; font-size:76px; }
   /* payoff 470 KM: fora da placa MALAS (parede livre, esquerda, abaixo da placa) */
   .insert.payoff { left:30%; top:465px; font-size:84px; }
-  .insert.wide { left:41%; top:540px; font-size:68px; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="96.90" data-width="1080" data-height="1920">
-  <div id="gl" class="clip" data-start="0" data-duration="96.90" data-track-index="0"></div>
-  <!-- PADRAO DE AUDIO: fonte -15,4 LUFS (96,90s); render +2,96dB; data-volume=0.78 mira -14,6 LUFS; medir pos-render -->
-  <audio id="narracao" class="clip" src="assets/narracao-final.mp3" data-start="0" data-duration="96.90" data-track-index="60" data-volume="0.78"></audio>
+<div id="root" data-composition-id="main" data-start="0" data-duration="95.57" data-width="1080" data-height="1920">
+  <div id="gl" class="clip" data-start="0" data-duration="95.57" data-track-index="0"></div>
+  <!-- PADRAO DE AUDIO: fonte -15,7 LUFS (95,57s); render +2,96dB; data-volume=0.81 mira -14,6 LUFS; medir pos-render -->
+  <audio id="narracao" class="clip" src="assets/narracao-final.mp3" data-start="0" data-duration="95.57" data-track-index="60" data-volume="0.81"></audio>
 </div>
 <script type="module">
 // Prova 10s Eu Quase Cai — REFACAO no design das referencias de Rafael (Moon Power /
@@ -536,7 +538,7 @@ function screenTex(kind,txt){
     c.fillStyle=kind==="off"?"#22262e":kind==="frozen"?"#cfd8e2":"#eef4fb"; c.fillRect(0,0,w,h);
     c.fillStyle="#2b3444"; c.fillRect(0,0,w,54);
     c.fillStyle="#fff"; c.font="900 30px 'DejaVu Sans',Arial"; c.textAlign="center";
-    c.fillText(kind==="msg"?"MENSAGEM":kind==="task"?"TAREFAS":kind==="chat"?"SUPORTE":kind==="frozen"?"...":"SALDO",w/2,38);
+    c.fillText(kind==="msg"?"MENSAGEM":kind==="task"?"TAREFAS":kind==="chat"?"SUPORTE":kind==="lock"?"DESBLOQUEAR":kind==="frozen"?"...":"SALDO",w/2,38);
     if(kind==="msg"||kind==="chat"){
       c.fillStyle="#d8dde6"; c.beginPath(); c.roundRect(18,86,170,64,18); c.fill();
       c.fillStyle="#bfe3c8"; c.beginPath(); c.roundRect(70,176,168,64,18); c.fill();
@@ -547,6 +549,11 @@ function screenTex(kind,txt){
         c.fillStyle="#3fae5a"; c.beginPath(); c.arc(58,122+i*96,24,0,7); c.fill();
         c.strokeStyle="#fff"; c.lineWidth=9; c.beginPath(); c.moveTo(44,122+i*96); c.lineTo(54,134+i*96); c.lineTo(74,108+i*96); c.stroke();
         c.fillStyle="#8a94a6"; c.fillRect(100,104+i*96,104,14); c.fillRect(100,130+i*96,72,12); }
+    } else if(kind==="lock"){
+      c.strokeStyle="#5a6575"; c.lineWidth=20; c.beginPath(); c.arc(w/2,205,52,Math.PI,0); c.stroke();
+      c.fillStyle="#ffd166"; c.beginPath(); c.roundRect(58,205,140,120,18); c.fill();
+      c.fillStyle="#2b3444"; c.beginPath(); c.arc(w/2,252,17,0,7); c.fill(); c.fillRect(w/2-8,252,16,38);
+      c.fillStyle="#5a6575"; c.font="900 30px 'DejaVu Sans',Arial"; c.fillText("TAREFA MAIOR",w/2,385);
     } else if(kind==="frozen"){
       c.fillStyle="#9aa6b5"; c.beginPath(); c.arc(w/2,220,62,0,7); c.fill();
       c.fillStyle="#fff"; c.font="900 84px 'DejaVu Sans',Arial"; c.fillText("!",w/2,248);
@@ -571,288 +578,500 @@ function phoneProp(kind="saldo",txt="20"){
   return g;
 }
 
-
-// ===== O PACOTE ENCOLHEU (17/12/2026) =====
-// Modelo/mundo reutilizados da composicao aprovada do golpe-tarefa-celular.
-// Deterministico: tudo funcao de t. Pacote generico, sem logo, sem bordao.
+// ===== GOLPE DA TAREFA NO CELULAR — REFACAO 17/12/2026 (ordem de Rafael 08h18) =====
+// Movimento real (andar com deslocamento, fase amarrada a distancia, pe plantado),
+// celular preso ao braco, mais cenas por beat, camera por frase, tipografia nova.
+// Modelo/mundo reutilizados da composicao aprovada. Deterministico: tudo funcao de t.
 const scenes=[];
 function newScene(){ const g=new THREE.Group(); g.visible=false; scene.add(g); scenes.push(g); return g; }
 function cam(px,py,pz,lx,ly,lz){ camera.position.set(px,py,pz); camera.lookAt(lx,ly,lz); }
 function camLerp(a,b,k){ k=ease(k); cam(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,
   a[3]+(b[3]-a[3])*k,a[4]+(b[4]-a[4])*k,a[5]+(b[5]-a[5])*k); }
-function label(txt,color="#ffd166",w=1.15){
-  const tex=canvasTex(640,180,(c,cw,ch)=>{ c.clearRect(0,0,cw,ch);
-    c.font="900 italic 96px 'DejaVu Sans',Arial"; c.textAlign="center"; c.textBaseline="middle";
-    c.lineWidth=18; c.strokeStyle="#111"; c.strokeText(txt,cw/2,ch/2);
-    c.fillStyle=color; c.fillText(txt,cw/2,ch/2); });
-  return new THREE.Mesh(new THREE.PlaneGeometry(w,w*0.28),
+const viz=(c,pants,hair,mouth="smile",skin=0xf2c29b)=>person({pants,shoe:0x2b2118,torsoTex:c,seed:300+c.length,
+  shoulders:pants,sleeve:new THREE.Color(c).getHex(),cuff:pants,hair,mouth,skin});
+function label(txt,color="#ffd166"){
+  const tex=canvasTex(640,200,(c,w,h)=>{ c.clearRect(0,0,w,h);
+    c.font="900 italic 118px 'MontserratExtraBold','DejaVu Sans',Arial"; c.textAlign="center"; c.textBaseline="middle";
+    c.lineWidth=22; c.strokeStyle="#111"; c.strokeText(txt,w/2,h/2);
+    c.fillStyle=color; c.fillText(txt,w/2,h/2); });
+  return new THREE.Mesh(new THREE.PlaneGeometry(1.3,0.41),
     new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
 }
+function saldo(c,txt,color){ const l=label(txt,color); l.position.set(0,2.66,0.15); c.g.add(l); return l; }
+// Celular PRESO AO BRACO direito, na mao: acompanha andar/gesto, nunca flutua,
+// fica baixo ao lado do corpo e o circulo do peito le redondo e inteiro.
+function holdPhone(c,scale=1,kind="saldo",txt="20"){
+  const p=phoneProp(kind,txt); p.scale.setScalar(scale*0.58);
+  p.position.set(0.03,-0.82,0.30); p.rotation.set(0.42,-0.10,0.05);
+  c.armR.add(p); return p;
+}
 function place(c,x,z,ry=0,s=1){ c.g.position.set(x,0,z); c.g.rotation.y=ry; c.g.scale.setScalar(s); }
-// pacote generico de cafe: corpo, dobra, faixa e graos desenhados, sem logo/texto
-function pack(color=0x8a4a2a,band=0xd62828){
-  const g=new THREE.Group();
-  const body=box(0.52,0.78,0.30,MT(plasterTex("#"+new THREE.Color(color).getHexString(),71)),0,0.39,0,g,0.06);
-  box(0.54,0.10,0.32,0x5e3018,0,0.82,0,g,0.04);                    // dobra do topo
-  box(0.53,0.20,0.315,band,0,0.52,0,g,0.03);                       // faixa generica
-  box(0.40,0.26,0.02,0xf5e6c8,0,0.24,0.16,g,0.02);                 // rotulo liso sem texto
-  [[-0.10,0.28],[0.02,0.20],[0.11,0.30],[-0.03,0.32]].forEach(([x,y])=>{
-    const bean=sph(0.045,M(0x4a2a14,0.6),x,y,0.175,g,0.8,1.15,0.35); bean.rotation.z=0.5; });
-  g.userData.body=body; return g;
+// ---- movimento real ----
+// Andar: fase amarrada a distancia percorrida (passo ~0,62) = pe plantado sem deslizar.
+function walkPose(c,phase,amp=1,hold=true){
+  const s=Math.sin(phase);
+  c.legL.rotation.x=-s*0.95*amp; c.legR.rotation.x=s*0.95*amp;
+  c.armL.rotation.x=s*0.85*amp; c.armL.rotation.z=-0.16-0.08*Math.abs(s);
+  if(hold){ c.armR.rotation.x=-0.55+Math.cos(phase)*0.05; c.armR.rotation.z=-0.30; }
+  else { c.armR.rotation.x=-s*0.85*amp; c.armR.rotation.z=0.16+0.08*Math.abs(s); }
+  c.g.position.y=Math.abs(Math.cos(phase))*0.09*amp;
+  c.torso.rotation.x=0.17*amp; c.torso.rotation.z=s*0.07; c.torso.rotation.y=s*0.11;
+  c.head.rotation.y=-s*0.08; c.head.rotation.x=0.06;
 }
-function holdPack(c,color=0x8a4a2a,band=0xd62828,scale=1){
-  const p=pack(color,band); p.scale.setScalar(scale*0.78);
-  // pacote baixo, ao lado do corpo: circulo do peito inteiro e redondo
-  p.position.set(0.62,0.42,0.40); p.rotation.set(-0.10,-0.25,0.05); c.g.add(p); return p;
+function walkTo(c,t,t0,t1,x0,z0,x1,z1,hold=true){
+  const k=ease((t-t0)/(t1-t0)), x=lerp(x0,x1,k), z=lerp(z0,z1,k);
+  const dist=Math.hypot(x1-x0,z1-z0)*k;
+  c.g.position.x=x; c.g.position.z=z;
+  if(Math.hypot(x1-x0,z1-z0)>0.01) c.g.rotation.y=Math.atan2(x1-x0,z1-z0);
+  const env=Math.sin(Math.PI*clamp01((t-t0)/(t1-t0)));
+  walkPose(c,dist*(Math.PI/0.62),0.35+0.65*Math.min(1,env*1.6),hold);
+  return k;
 }
-function armsPack(c,t=0,gesture=0){ // direita segura o pacote; esquerda varia por frase
-  c.armR.rotation.set(-0.55+Math.cos(t*5)*0.03,0,-0.42);
-  const g=Math.sin(t*2.6);
-  if(gesture===1) c.armL.rotation.set(-0.35,-0.2,-1.20+g*0.15);       // aponta p/ insert/etiqueta
-  else if(gesture===2) c.armL.rotation.set(-2.55+g*0.15,0,-0.35);     // comemora
-  else if(gesture===3) c.armL.rotation.set(-1.05,0,-0.95+g*0.12);     // mao aberta explicando
-  else if(gesture===4) c.armL.rotation.set(-0.85,0,-0.55);            // hesita/estranha
-  else if(gesture===5) c.armL.rotation.set(-1.45+g*0.10,0,-0.25);     // pesa/compara na mao
-  else c.armL.rotation.set(-0.30+g*0.22,0,-0.30-Math.abs(g)*0.35);
-  c.head.rotation.x=0.06; c.torso.rotation.x=0.03;
+function idlePose(c,t,hold=true){
+  c.legL.rotation.x=Math.sin(t*1.7)*0.03; c.legR.rotation.x=-Math.sin(t*1.7)*0.03;
+  c.armL.rotation.x=Math.sin(t*2.2)*0.07; c.armL.rotation.z=-0.15;
+  if(hold){ c.armR.rotation.x=-0.55+Math.sin(t*2.2+1)*0.04; c.armR.rotation.z=-0.30; }
+  else { c.armR.rotation.x=Math.sin(t*2.2+1.1)*0.07; c.armR.rotation.z=0.15; }
+  c.g.position.y=Math.sin(t*2.2)*0.015;
+  c.torso.rotation.x=0.02; c.torso.rotation.z=Math.sin(t*1.1)*0.018; c.torso.rotation.y=0;
+  c.head.rotation.x=0.08;
 }
-function phraseIdx(t,times){ let i=0; times.forEach((x,j)=>{ if(t>=x) i=j; }); return i; }
-function varyCam(t,times,base){ const i=phraseIdx(t,times), alt=i%2===1;
-  const a=alt?[base[0]-0.22,base[1]+0.10,base[2]-0.45,base[3]-0.08,base[4],base[5]]
-             :[base[0]+0.20,base[1]-0.04,base[2]+0.20,base[3]+0.08,base[4]-0.03,base[5]];
-  const start=times[i], end=times[i+1]||start+3;
-  camLerp(a,[a[0]+(alt?0.35:-0.3),a[1]-0.05,a[2]-0.35,a[3],a[4],a[5]],Math.min(1,(t-start)/Math.max(0.6,end-start))); }
-function priceTag(parent,x,y,z,txt="R$ 20",s=1){
-  const g=new THREE.Group(); g.position.set(x,y,z); g.scale.setScalar(s); parent.add(g);
-  box(0.62,0.34,0.04,0xfff6d8,0,0,0,g,0.03);
-  box(0.62,0.07,0.045,0xd62828,0,0.145,0,g,0.02);
-  const l=label(txt,"#1d3a8f",0.58); l.position.set(0,-0.02,0.035); g.add(l); return g;
+// gesto com antecipacao + overshoot: k vai negativo (recua) e passa de 1
+function gestK(t,start,dur=0.9){
+  const u=clamp01((t-start)/dur);
+  if(u<0.22) return -0.20*Math.sin(u/0.22*Math.PI/2);
+  return backOut((u-0.22)/0.78);
 }
-function marketEnv(parent,exterior=false){
-  if(exterior){ streetEnv(parent);
-    const sign=makeSign(3.4,0.72,signTex("#1d3a8f","#ffd166","MERCADO"),0x16295e);
-    sign.position.set(0,3.55,-1.9); parent.add(sign);
-    box(4.6,0.16,1.1,0xd62828,0,3.05,-1.55,parent,0.04).rotation.x=0.25; // toldo
-    const sh=shelf(2.2,3,false,81); sh.position.set(-1.75,0,-1.35); sh.rotation.y=0.22; parent.add(sh);
-    const sh2=shelf(2.2,3,false,83); sh2.position.set(1.75,0,-1.35); sh2.rotation.y=-0.22; parent.add(sh2);
-  } else {
-    skyBackdrop(parent,"#ffe9c9","#fff3da","#fffaf0");
-    tileTex.repeat.set(5,4); ground(24,14,tileTex,0,2.4,parent);
-    box(11,5.2,0.25,MT(plasterTex("#f2e3c2",85)),0,2.6,-2.6,parent,0.03);
-    const sign=makeSign(3.2,0.66,signTex("#1d3a8f","#ffd166","MERCADO"),0x16295e);
-    sign.position.set(0,3.85,-2.35); parent.add(sign);
-    lamp(-1.9,3.3,-0.6,parent); lamp(1.9,3.3,-0.6,parent);
-    const sh=shelf(2.5,4,false,87); sh.position.set(-1.95,0,-1.75); sh.rotation.y=0.16; parent.add(sh);
-    const sh2=shelf(2.5,4,false,89); sh2.position.set(1.95,0,-1.75); sh2.rotation.y=-0.16; parent.add(sh2);
-    poster("#3fae5a","#ffd166",91,-3.1,2.2,-2.42,parent); poster("#e0506a","#ffffff",93,3.1,2.2,-2.42,parent);
-  }
+function pointLeft(c,t,start,up=0){ const k=gestK(t,start);
+  c.armL.rotation.set(-0.25-0.85*k-up*k,0,-0.20-1.15*k);
+  c.torso.rotation.y=-0.30*k; c.head.rotation.y=-0.26*k; return k; }
+function pointCross(c,t,start,up=0){ const k=gestK(t,start);
+  c.armL.rotation.set(-0.35-0.75*k-up*k,0.35*k,0.95*k);
+  c.torso.rotation.y=0.28*k; c.head.rotation.y=0.30*k; return k; }
+function celebrate(c,t,start){ const k=gestK(t,start,0.8);
+  c.armL.rotation.set(-2.65*k,0,-0.30*k);
+  c.g.position.y=Math.abs(Math.sin((t-start)*5.4))*0.11*clamp01((t-start)/0.4);
+  c.head.rotation.x=-0.10*k; }
+function recoil(c,t,start,z0){ const k=easeOut((t-start)/0.45);
+  c.g.position.z=z0-0.34*k; c.torso.rotation.x=-0.16*k; c.head.rotation.x=-0.14*k;
+  c.armL.rotation.set(-0.9*k,0,-0.75*k); }
+function headShake(c,t,amp=0.34){ c.head.rotation.y=Math.sin(t*7.5)*amp; c.head.rotation.z=Math.sin(t*7.5+1)*0.06; }
+function tapPhone(c,t){ // mao esquerda toca a tela do celular segurado
+  c.armL.rotation.set(-0.78+Math.sin(t*9)*0.13,0.25,-0.55);
+  c.head.rotation.x=0.30; c.torso.rotation.x=0.10; }
+function explain(c,t){ const g=Math.sin(t*3.1);
+  c.armL.rotation.set(-0.95+g*0.22,0,-0.85-Math.abs(g)*0.30);
+  c.head.rotation.y=g*0.14; c.torso.rotation.y=g*0.08; }
+
+// ---- ambientes novos ----
+function interiorEnv(parent,dim=false){
+  const wall=dim?"#8a7f74":"#f2dfc2";
+  ground(16,12,woodTex,0,1.5,parent);
+  box(16,7,0.3,MT(plasterTex(wall,401)),0,3.5,-2.6,parent,0.02).castShadow=false;
+  box(0.3,7,12,MT(plasterTex(dim?"#7d7268":"#e8cfa8",403)),-4.6,3.5,1,parent,0.02).castShadow=false;
+  // janela com ceu
+  box(2.0,2.4,0.12,0xffffff,-2.2,3.1,-2.42,parent,0.04);
+  box(1.8,2.2,0.13,new THREE.MeshStandardMaterial({color:dim?0x5a6a82:0x8fd0f5,emissive:dim?0x223044:0x6fb7e8,emissiveIntensity:0.7,roughness:0.4}),-2.2,3.1,-2.41,parent,0.03);
+  box(0.08,2.2,0.14,0xffffff,-2.2,3.1,-2.40,parent,0.02); box(1.8,0.08,0.14,0xffffff,-2.2,3.1,-2.40,parent,0.02);
+  poster("#3d8fd6","#ffd166",405,2.3,3.2,-2.42,parent);
+  // sofa + tapete + planta + luminaria
+  const rug=new THREE.Mesh(new THREE.CircleGeometry(1.9,28),MT(plasterTex(dim?"#7a4a4a":"#c94a5a",407)));
+  rug.rotation.x=-Math.PI/2; rug.position.set(0,0.015,0.9); rug.scale.set(1.25,0.75,1); rug.receiveShadow=true; parent.add(rug);
+  box(3.0,0.55,1.05,MT(plasterTex(dim?"#4a5a6a":"#3d7a8c",409)),1.9,0.42,-1.55,parent,0.12);
+  box(3.0,1.0,0.35,MT(plasterTex(dim?"#42525f":"#356b7a",411)),1.9,1.05,-1.95,parent,0.12);
+  box(0.4,0.85,1.05,MT(plasterTex(dim?"#42525f":"#356b7a",411)),0.55,0.75,-1.55,parent,0.12);
+  box(0.4,0.85,1.05,MT(plasterTex(dim?"#42525f":"#356b7a",411)),3.25,0.75,-1.55,parent,0.12);
+  box(0.62,0.62,0.22,0xf2c230,1.35,0.95,-1.72,parent,0.14).rotation.z=0.25;
+  cyl(0.26,0.32,0.5,0xc96f4a,-3.3,0.25,-1.6,parent,14);
+  sph(0.5,M(0x3fae5a),-3.3,1.05,-1.6,parent,1,0.9,1); sph(0.36,M(0x2f8f4a),-3.0,0.82,-1.45,parent);
+  lamp(3.6,2.5,-1.2,parent,!dim);
 }
-function kitchenEnv(parent){
-  skyBackdrop(parent,"#ffe3c2","#fff0d8","#fff8ec");
-  tileTex.repeat.set(5,4); ground(24,14,tileTex,0,2.4,parent);
-  box(11,5.2,0.25,MT(plasterTex("#f7e8ce",95)),0,2.6,-2.6,parent,0.03);
-  box(3.6,1.05,0.8,MT(woodTex),-1.7,0.52,-2.0,parent,0.05);          // armario
-  box(3.8,0.10,0.95,0xe8e3d5,-1.7,1.10,-2.0,parent,0.03);
-  box(1.7,1.1,0.08,0xffffff,1.85,2.85,-2.42,parent,0.03);            // janela
-  box(1.5,0.9,0.09,new THREE.MeshStandardMaterial({color:0xbfe6ff,emissive:0x8fd0f5,emissiveIntensity:0.5,roughness:0.4}),1.85,2.85,-2.41,parent,0.02);
-  box(0.06,0.9,0.10,0xffffff,1.85,2.85,-2.40,parent,0.01);
-  const cab=shelf(1.9,3,false,97); cab.position.set(2.15,0,-1.9); cab.rotation.y=-0.14; parent.add(cab);
-  lamp(0,3.45,-0.4,parent);
-  const plant=cyl(0.16,0.20,0.30,0xc96f4a,-2.9,1.30,-1.95,parent);
-  sph(0.26,M(0x3fae5a),-2.9,1.66,-1.95,parent,1,0.85,1);
+function tableEnv(parent,dim=false){
+  interiorEnv(parent,dim);
+  box(3.4,0.16,1.5,MT(woodTex),0,0.98,1.55,parent,0.05);            // tampo da mesa
+  [[-1.5,0.95],[1.5,0.95],[-1.5,2.15],[1.5,2.15]].forEach(([x,z])=>box(0.16,0.98,0.16,MT(woodTex),x,0.49,z,parent,0.04));
+  cyl(0.17,0.14,0.3,0xe0506a,-1.15,1.21,1.45,parent,16);             // caneca
+  box(0.85,0.07,0.6,0xffffff,1.05,1.10,1.6,parent,0.02).rotation.y=0.3; // caderno
+  box(0.7,0.05,0.45,0xf2c230,1.02,1.15,1.58,parent,0.02).rotation.y=0.18;
+  cyl(0.3,0.3,0.1,0xffffff,-0.2,1.11,1.85,parent,20);                // prato
+  sph(0.17,M(0xf28c38),-0.2,1.22,1.85,parent,1,0.75,1);
 }
-function table(parent,x=0,z=0.55,w=2.5){
-  const g=new THREE.Group(); g.position.set(x,0,z); parent.add(g);
-  box(w,0.12,0.95,MT(woodTex),0,0.86,0,g,0.04);
-  [[-w/2+0.18,-0.34],[w/2-0.18,-0.34],[-w/2+0.18,0.34],[w/2-0.18,0.34]]
-    .forEach(([lx,lz])=>box(0.13,0.86,0.13,0x6e4a2a,lx,0.43,lz,g,0.03));
-  return g;
+function appEnv(parent,kind,txt){
+  skyBackdrop(parent,"#16233d","#24365c","#3a4f7a");
+  ground(20,12,tileTex,0,2,parent);
+  const big=phoneProp(kind,txt); big.scale.setScalar(3.55);
+  big.position.set(0.82,0.02,-0.7); big.rotation.y=-0.10; parent.add(big);
+  return big;
 }
-function scaleProp(parent,x,y,z,s=1){
-  const g=new THREE.Group(); g.position.set(x,y,z); g.scale.setScalar(s); parent.add(g);
-  box(0.95,0.16,0.70,0x2b3444,0,0.08,0,g,0.05);
-  box(0.16,0.85,0.16,0x8a94a6,0,0.55,-0.12,g,0.03);
-  const dial=cyl(0.42,0.42,0.10,0xffffff,0,1.18,-0.10,g,28); dial.rotation.x=Math.PI/2;
-  const rim=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.045,10,32),M(0xd62828,0.5));
-  rim.position.set(0,1.18,-0.04); rim.castShadow=true; g.add(rim);
-  for(let i=0;i<9;i++){ const a=Math.PI*0.8-i*Math.PI*0.2;
-    box(0.03,0.10,0.02,0x2b3444,Math.cos(a)*0.33,1.18+Math.sin(a)*0.33,-0.03,g,0.01).rotation.z=a-Math.PI/2; }
-  const needle=box(0.035,0.36,0.03,0xd62828,0,1.18,-0.02,g,0.01);
-  needle.geometry.translate(0,0.14,0);
-  sph(0.055,M(0x2b3444,0.4),0,1.18,-0.01,g,1,1,0.5);
-  const pan=cyl(0.46,0.34,0.09,0xf2c230,0,1.78,-0.10,g,24);
-  g.userData.needle=needle; return g;
+function sidewalkEnv(parent){
+  streetEnv(parent,true);
+  box(14,0.30,1.9,MT(plasterTex("#b8b0a0",413)),0,0.15,0.55,parent,0.03); // calcada elevada
+  box(14,0.10,0.35,MT(plasterTex("#8f887a",415)),0,0.05,1.62,parent,0.02); // meio-fio
+  // banco
+  box(2.2,0.14,0.6,MT(woodTex),-1.7,0.72,-0.55,parent,0.04);
+  box(2.2,0.55,0.12,MT(woodTex),-1.7,1.15,-0.82,parent,0.04);
+  [-2.55,-0.85].forEach(x=>box(0.14,0.72,0.55,0x2b2b33,x,0.36,-0.55,parent,0.03));
 }
-const vizinha=(mouth="smile")=>person({pants:0x6a3a6e,shoe:0xd62828,sole:0xffffff,torsoTex:"#e0506a",seed:101,
-  shoulders:0xc23a56,sleeve:0xe0506a,cuff:0xc23a56,hair:0x2b1a12,mouth,skin:0xd99e72,bun:true,browThin:true,lashes:true});
-const SC={A:0,B:10.75,C:19.45,D:28.07,E:47.92,F:64.18,G:80.90,END:96.90};
+const SC={END:95.57};
+const TIMELINE=[];
+function shot(t0,t1,build,anim){ const g=newScene(); const ctx=build(g); TIMELINE.push([t0,t1,g,t=>anim(t,ctx)]); }
+const VIZDEF=[["#3fae5a",0x2e4a3a,0x2b1a12],["#e0506a",0x4a2e3a,0x14100c],
+  ["#3d8fd6",0x2e3a4a,0x4a2f1a],["#f2c230",0x4a4028,0x2b1a12]];
+function addViz(g,i,x,z,ry,s,kind,txt,mouth="smile",skin){
+  const [c,p,h]=VIZDEF[i%4]; const v=viz(c,p,h,mouth,skin||(i===1?0xd99e72:0xf2c29b));
+  place(v,x,z,ry,s); g.add(v.g); if(kind) holdPhone(v,0.9,kind,txt); return v;
+}
 
-// ---- A gancho: cidade + mercado, pacote encolhe na mao, etiqueta travada ----
-const sA=newScene(); marketEnv(sA,true);
-const mA=mascot(); place(mA,-0.35,0.75,0.08,1.14); sA.add(mA.g); const pkA=holdPack(mA,0x8a4a2a,0xd62828,1.12);
-priceTag(sA,1.28,1.55,-0.55,"R$ 20",1.15);
-const pkShelfA=pack(0x8a4a2a,0xd62828); pkShelfA.position.set(1.28,0.55,-0.75); pkShelfA.scale.setScalar(1.05); sA.add(pkShelfA);
-function animA(t){ idle(mA,t); armsPack(mA,t,t>5.9?1:5);
-  const sh=1-0.22*ease((t-5.9)/1.1); pkA.scale.setScalar(1.12*0.78*sh);   // encolhe um degrau
-  mA.g.position.x=-0.35+Math.sin(t*0.6)*0.08;
-  mA.legL.rotation.x=Math.sin(t*3.0)*0.24; mA.legR.rotation.x=-Math.sin(t*3.0)*0.24;
-  mA.head.rotation.y=Math.sin(t*0.8)*0.16; mA.head.rotation.x=t>5.9?0.16:0.04;
-  camLerp([0,1.85,7.4,0,1.50,0],[0,1.72,6.4,0,1.45,0.3],t/SC.B); }
+// A1 0-6.65 RUA: mascote ANDA em direcao a camera, vizinhos andam atras
+shot(0,6.65,g=>{ streetEnv(g);
+  const m=mascot(); place(m,-1.15,0.2,0,1.14); g.add(m.g); holdPhone(m,1.15,"msg");
+  const v1=addViz(g,0,-2.0,-1.3,0,0.92,"task"); const v2=addViz(g,1,1.9,-1.5,0,0.92,"msg");
+  return {m,v1,v2};
+},(t,{m,v1,v2})=>{
+  walkTo(m,t,0,4.6,-1.15,-0.7,0.05,0.75);
+  if(t>=4.6){ idlePose(m,t); pointLeft(m,t,4.9); m.g.position.x=0.05; m.g.position.z=0.75; m.g.rotation.y=0; }
+  walkTo(v1,t,0,6.65,-1.9,-2.2,-1.22,-0.55);
+  walkTo(v2,t,0,6.65,1.9,-2.4,1.45,-0.65);
+  camLerp([0,2.15,8.6,0,1.5,-0.4],[0,1.78,6.4,0,1.48,0.45],t/6.65);
+});
+// A2 6.65-8.92 CLOSE rua: aponta o celular (a isca)
+shot(6.65,8.92,g=>{ streetEnv(g);
+  const m=mascot(); place(m,0.18,0.8,0.18,1.28); g.add(m.g); holdPhone(m,1.3,"saldo","20");
+  const v=addViz(g,2,1.35,-0.7,-0.3,0.92,"task"); return {m,v};
+},(t,{m,v})=>{ idlePose(m,t); pointLeft(m,t,6.95,0.35); m.head.rotation.x=0.16;
+  idlePose(v,t+1); camLerp([-0.5,1.78,6.1,0,1.5,0.5],[-0.2,1.72,5.6,0,1.5,0.6],(t-6.65)/2.27); });
+// A3 8.92-10.84 REACAO: recua, balanca a cabeca (quase depositei)
+shot(8.92,10.84,g=>{ streetEnv(g);
+  const m=mascot(); place(m,0,0.9,0,1.2); g.add(m.g); holdPhone(m,1.2,"msg");
+  const v1=addViz(g,0,-1.45,-0.6,0.3,0.92,"task"); const v2=addViz(g,1,1.45,-0.6,-0.3,0.92,"msg");
+  return {m,v1,v2};
+},(t,{m,v1,v2})=>{ idlePose(m,t); recoil(m,t,9.15,0.9); headShake(m,t);
+  idlePose(v1,t+1); idlePose(v2,t+2); v1.head.rotation.y=0.3; v2.head.rotation.y=-0.3;
+  camLerp([0,1.8,6.6,0,1.48,0.3],[0.35,1.72,6.0,0,1.48,0.4],(t-8.92)/1.92); });
+// B1 10.84-13.38 INTERIOR: mensagem chega, celular vibra, ele vira
+shot(10.84,13.38,g=>{ interiorEnv(g);
+  const m=mascot(); place(m,-0.7,0.55,0.5,1.18); g.add(m.g); const ph=holdPhone(m,1.35,"msg");
+  return {m,ph};
+},(t,{m,ph})=>{ idlePose(m,t);
+  const buzz=t>11.5&&t<12.6; ph.rotation.z=0.05+(buzz?Math.sin(t*55)*0.06:0);
+  m.g.rotation.y=lerp(0.55,0.05,ease((t-11.5)/0.8));
+  if(t>12.2) tapPhone(m,t);
+  camLerp([-0.4,1.85,6.4,-0.3,1.5,0.2],[0,1.72,5.6,-0.3,1.5,0.4],(t-10.84)/2.54); });
+// B2 13.38-16.88 TELA CHEIA app tarefas: mascote toca/aponta
+shot(13.38,16.88,g=>{ const big=appEnv(g,"task");
+  const m=mascot(); place(m,-0.80,0.7,0.35,1.12); g.add(m.g); holdPhone(m,1.1,"task");
+  return {m,big};
+},(t,{m,big})=>{ idlePose(m,t); pointCross(m,t,13.7,0.55);
+  if(t>15.2) tapPhone(m,t);
+  big.position.y=0.02+Math.sin(t*1.8)*0.03;
+  camLerp([-0.3,1.9,7.2,0.2,1.7,0],[0,1.8,6.5,0.2,1.7,0],(t-13.38)/3.5); });
+// B3 16.88-18.94 INTERIOR: anda pela sala (sem sair de casa)
+shot(16.88,18.94,g=>{ interiorEnv(g);
+  const m=mascot(); place(m,-1.6,0.5,0,1.14); g.add(m.g); holdPhone(m,1.15,"task");
+  return {m};
+},(t,{m})=>{ walkTo(m,t,16.88,18.94,-1.6,0.35,0.75,0.85);
+  camLerp([-0.8,1.95,6.8,-0.4,1.45,0.2],[0.5,1.85,6.4,0.3,1.45,0.4],(t-16.88)/2.06); });
+// B4 18.94-21.61 MESA: curte dez videos tocando rapido
+shot(18.94,21.61,g=>{ tableEnv(g);
+  const m=mascot(); place(m,-0.35,0.55,0.12,1.2); g.add(m.g); holdPhone(m,1.4,"task");
+  return {m};
+},(t,{m})=>{ idlePose(m,t); tapPhone(m,t); m.g.position.y=Math.abs(Math.sin(t*4.6))*0.035;
+  camLerp([0.5,2.15,6.2,-0.2,1.45,0.6],[0.15,1.95,5.4,-0.25,1.48,0.6],(t-18.94)/2.67); });
+// B5 21.61-23.94 RUA: 20 caem, comemora pulando
+shot(21.61,23.94,g=>{ streetEnv(g);
+  const m=mascot(); place(m,-0.3,0.8,0,1.18); g.add(m.g); holdPhone(m,1.3,"saldo","20");
+  const v=addViz(g,3,1.35,-0.6,-0.3,0.92,"task","laugh"); return {m,v};
+},(t,{m,v})=>{ idlePose(m,t); celebrate(m,t,21.95);
+  idlePose(v,t+1); celebrate(v,t,22.3);
+  camLerp([0,1.75,6.4,0,1.5,0.3],[0,1.66,5.8,0,1.55,0.4],(t-21.61)/2.33); });
+// B6 23.94-27.10 CLOSE: saldo 20 sobre a cabeca, aponta pra cima
+shot(23.94,27.10,g=>{ streetEnv(g);
+  const m=mascot(); place(m,0,0.8,0,1.22); g.add(m.g); holdPhone(m,1.25,"saldo","20");
+  const s=saldo(m,"20"); return {m,s};
+},(t,{m,s})=>{ idlePose(m,t); pointLeft(m,t,24.35,0.95);
+  const k=backOut((t-23.94)/0.6); s.scale.setScalar(Math.max(0.01,k));
+  camLerp([0.4,1.85,6.0,0,1.62,0.4],[0.15,1.78,5.5,0,1.66,0.4],(t-23.94)/3.16); });
+// C1 27.10-28.95 RUA: anda ate os vizinhos mostrando o celular
+shot(27.10,28.95,g=>{ streetEnv(g);
+  const m=mascot(); place(m,-1.5,0.6,0,1.12); g.add(m.g); holdPhone(m,1.2,"saldo","20"); saldo(m,"20");
+  const v1=addViz(g,0,0.95,-0.35,-0.35,0.95,"msg","open"); const v2=addViz(g,1,1.85,-1.0,-0.4,0.92,"task");
+  return {m,v1,v2};
+},(t,{m,v1,v2})=>{ walkTo(m,t,27.10,28.95,-1.5,0.75,0.05,0.55);
+  idlePose(v1,t+1); v1.head.rotation.y=-0.35; idlePose(v2,t+2);
+  camLerp([-0.6,1.95,7.6,-0.2,1.45,0],[0.3,1.85,7.0,0.3,1.45,0.1],(t-27.10)/1.85); });
+// C2 28.95-32.45 RUA CHEIA: vizinhos entram andando dos dois lados
+shot(28.95,32.45,g=>{ streetEnv(g);
+  const m=mascot(); place(m,0,0.85,0,1.14); g.add(m.g); holdPhone(m,1.2,"saldo","20"); saldo(m,"20");
+  const vs=[addViz(g,0,-2.6,-0.9,0,0.92,"saldo","20"),addViz(g,1,2.6,-0.9,0,0.92,"saldo","20"),
+    addViz(g,2,-2.2,-2.0,0,0.88,"saldo","10"),addViz(g,3,2.2,-2.0,0,0.88,"saldo","15")];
+  vs.forEach((v,i)=>saldo(v,["20","20","10","15"][i]));
+  return {m,vs};
+},(t,{m,vs})=>{ idlePose(m,t); explain(m,t);
+  walkTo(vs[0],t,28.95,31.4,-2.6,-0.9,-1.35,-0.35);
+  walkTo(vs[1],t,28.95,31.4,2.6,-0.9,1.35,-0.35);
+  walkTo(vs[2],t,29.3,32.0,-2.2,-2.0,-0.85,-1.25);
+  walkTo(vs[3],t,29.3,32.0,2.2,-2.0,0.85,-1.25);
+  if(t>31.4){ tapPhone(vs[0],t); tapPhone(vs[1],t+0.4); }
+  camLerp([0,2.3,9.4,0,1.45,-0.4],[0,2.05,8.3,0,1.45,-0.2],(t-28.95)/3.5); });
+// C3 32.45-34.17 TELA CHEIA: tarefa maior com cadeado
+shot(32.45,34.17,g=>{ const big=appEnv(g,"lock");
+  const m=mascot(); place(m,-0.80,0.7,0.35,1.12); g.add(m.g); holdPhone(m,1.1,"lock");
+  return {m,big};
+},(t,{m,big})=>{ idlePose(m,t); pointCross(m,t,32.75,0.5); m.head.rotation.x=0.22;
+  big.position.y=0.02+Math.sin(t*2.2)*0.03;
+  camLerp([0,1.85,6.8,0.2,1.7,0],[-0.25,1.8,6.3,0.1,1.7,0],(t-32.45)/1.72); });
+// C4 34.17-37.60 MESA: pede 100 (insert), mascote recua
+shot(34.17,37.60,g=>{ tableEnv(g);
+  const m=mascot(); place(m,-0.3,0.75,0.1,1.2); g.add(m.g); holdPhone(m,1.35,"lock");
+  return {m};
+},(t,{m})=>{ idlePose(m,t); if(t>35.9) recoil(m,t,35.95,0.75); else tapPhone(m,t);
+  if(t>36.4) headShake(m,t,0.22);
+  camLerp([0.4,2.0,6.0,-0.2,1.48,0.6],[0.1,1.9,5.5,-0.2,1.48,0.5],(t-34.17)/3.43); });
+// D1 37.60-38.49 CLOSE hesita
+shot(37.60,38.49,g=>{ interiorEnv(g);
+  const m=mascot(); place(m,0,0.8,0,1.3); g.add(m.g); holdPhone(m,1.3,"chat");
+  return {m};
+},(t,{m})=>{ idlePose(m,t); headShake(m,t,0.26); m.armL.rotation.set(-0.85,0,-0.5);
+  camLerp([0,1.78,5.0,0,1.58,0.5],[0.2,1.74,4.7,0,1.58,0.5],(t-37.60)/0.89); });
+// D2 38.49-42.88 TELA CHEIA suporte sem nome/foto
+shot(38.49,42.88,g=>{ const big=appEnv(g,"chat");
+  const m=mascot(); place(m,-0.80,0.7,0.35,1.12); g.add(m.g); holdPhone(m,1.1,"chat");
+  return {m,big};
+},(t,{m,big})=>{ idlePose(m,t); pointCross(m,t,39.6,0.75);
+  if(t>41.2){ pointCross(m,t,41.2,0.15); m.head.rotation.y=-0.3; }
+  big.position.y=0.02+Math.sin(t*1.6)*0.03;
+  camLerp([-0.3,1.9,7.0,0.2,1.7,0],[0.15,1.82,6.5,0.25,1.72,0],(t-38.49)/4.39); });
+// D3 42.88-44.18 MESA: deposita (toque decidido)
+shot(42.88,44.18,g=>{ tableEnv(g);
+  const m=mascot(); place(m,-0.3,0.6,0.1,1.22); g.add(m.g); holdPhone(m,1.45,"saldo","100");
+  return {m};
+},(t,{m})=>{ idlePose(m,t); const k=gestK(t,43.25,0.7);
+  m.armL.rotation.set(-0.55-0.45*k,0.2,-0.55); m.torso.rotation.x=0.08+0.10*k; m.head.rotation.x=0.32;
+  camLerp([0.3,2.05,5.8,-0.2,1.5,0.6],[0,1.95,5.3,-0.2,1.5,0.6],(t-42.88)/1.3); });
+// D4 44.18-45.76 RUA: voltou 130, comemora (so saldo, sem insert duplicado)
+shot(44.18,45.76,g=>{ streetEnv(g);
+  const m=mascot(); place(m,-0.25,0.85,0,1.2); g.add(m.g); holdPhone(m,1.3,"saldo","130");
+  const s=saldo(m,"130"); const v=addViz(g,0,1.4,-0.6,-0.3,0.92,"saldo","20","laugh");
+  return {m,s,v};
+},(t,{m,s,v})=>{ idlePose(m,t); celebrate(m,t,44.45);
+  s.scale.setScalar(Math.max(0.01,backOut((t-44.18)/0.6)));
+  idlePose(v,t+1); celebrate(v,t,44.8);
+  camLerp([0,1.8,6.6,0,1.55,0.3],[0,1.72,6.0,0,1.6,0.4],(t-44.18)/1.58); });
+// D5 45.76-48.30 CLOSE saldo subiu, aponta pra cima andando devagar
+shot(45.76,48.30,g=>{ streetEnv(g);
+  const m=mascot(); place(m,-0.7,0.7,0,1.2); g.add(m.g); holdPhone(m,1.25,"saldo","130"); saldo(m,"130");
+  return {m};
+},(t,{m})=>{ walkTo(m,t,45.76,48.30,-0.85,0.05,0.35,1.0);
+  if(t>46.6){ m.armL.rotation.set(-2.2,0,-0.4); m.head.rotation.x=-0.12; }
+  camLerp([-0.4,1.9,6.4,-0.2,1.6,0.3],[0.45,1.84,6.0,0.3,1.62,0.5],(t-45.76)/2.54); });
+// D6 48.30-50.56 GRUPO vizinhos depositam andando/tocando
+shot(48.30,50.56,g=>{ streetEnv(g);
+  const m=mascot(); place(m,0,0.9,0,1.12); g.add(m.g); holdPhone(m,1.15,"saldo","130"); saldo(m,"130");
+  const vs=[addViz(g,0,-2.4,-0.7,0,0.92,"saldo","50"),addViz(g,1,2.4,-0.7,0,0.92,"saldo","80"),
+    addViz(g,2,-1.9,-1.9,0,0.88,"saldo","40"),addViz(g,3,1.9,-1.9,0,0.88,"saldo","60")];
+  vs.forEach((v,i)=>saldo(v,["50","80","40","60"][i]));
+  return {m,vs};
+},(t,{m,vs})=>{ idlePose(m,t); explain(m,t);
+  walkTo(vs[0],t,48.30,50.0,-2.4,-0.7,-1.35,-0.3);
+  walkTo(vs[1],t,48.30,50.0,2.4,-0.7,1.35,-0.3);
+  walkTo(vs[2],t,48.5,50.56,-1.9,-1.9,-0.85,-1.2);
+  walkTo(vs[3],t,48.5,50.56,1.9,-1.9,0.85,-1.2);
+  if(t>49.9){ tapPhone(vs[0],t); tapPhone(vs[1],t+0.3); }
+  camLerp([0,2.25,9.2,0,1.45,-0.3],[0,2.05,8.4,0,1.45,-0.1],(t-48.30)/2.26); });
+// E1 50.56-53.38 RUA animada saldo 3.000, mascote anda pro centro
+shot(50.56,53.38,g=>{ streetEnv(g);
+  const m=mascot(); place(m,-1.5,0.7,0,1.14); g.add(m.g); holdPhone(m,1.25,"saldo","3.000"); saldo(m,"3.000");
+  const vs=[addViz(g,0,-1.4,-0.9,0.25,0.92,"saldo","1.500","laugh"),addViz(g,1,1.45,-0.7,-0.25,0.92,"saldo","2.000","laugh"),
+    addViz(g,2,-0.8,-1.7,0.15,0.88,"saldo","900","laugh"),addViz(g,3,0.85,-1.7,-0.15,0.88,"saldo","1.200","laugh")];
+  vs.forEach((v,i)=>saldo(v,["1.500","2.000","900","1.200"][i]));
+  return {m,vs};
+},(t,{m,vs})=>{ walkTo(m,t,50.56,52.6,-1.5,0.6,0.05,0.9);
+  if(t>=52.6){ idlePose(m,t); celebrate(m,t,52.65); m.g.position.x=0.05; m.g.position.z=0.9; m.g.rotation.y=0; }
+  vs.forEach((v,i)=>{ idlePose(v,t+i); celebrate(v,t,50.9+i*0.25); });
+  camLerp([-0.5,2.15,8.8,-0.3,1.5,-0.2],[0,1.95,8.0,0,1.52,0],(t-50.56)/2.82); });
+// E2 53.38-54.20 CLOSE toca sacar
+shot(53.38,54.20,g=>{ streetEnv(g);
+  const m=mascot(); place(m,0,0.85,0,1.28); g.add(m.g); holdPhone(m,1.5,"saldo","3.000"); saldo(m,"3.000");
+  return {m};
+},(t,{m})=>{ idlePose(m,t); tapPhone(m,t);
+  camLerp([0.3,1.82,5.2,0,1.6,0.5],[0,1.78,4.9,0,1.6,0.5],(t-53.38)/0.82); });
+// E3 54.20-55.43 TELA CHEIA travado + recuo
+shot(54.20,55.43,g=>{ const big=appEnv(g,"frozen");
+  const m=mascot(); place(m,-0.80,0.85,0.3,1.14); g.add(m.g); holdPhone(m,1.15,"frozen");
+  return {m,big};
+},(t,{m,big})=>{ idlePose(m,t); recoil(m,t,54.35,0.85); m.head.rotation.x=-0.1;
+  big.position.x=0.82+Math.sin(t*40)*0.008;
+  camLerp([0,1.88,6.9,0.2,1.72,0],[-0.2,1.84,6.5,0.1,1.72,0],(t-54.20)/1.23); });
+// E4 55.43-58.66 GRUPO reage, insert R$ 1.000 separado do saldo
+shot(55.43,58.66,g=>{ streetEnv(g,true);
+  const m=mascot(); place(m,0.55,0.9,0,1.14); g.add(m.g); holdPhone(m,1.25,"frozen"); saldo(m,"3.000");
+  const vs=[addViz(g,0,-1.35,-0.4,0.25,0.92,"frozen",null,"open"),addViz(g,1,1.85,-0.7,-0.3,0.92,"frozen",null,"sad"),
+    addViz(g,2,-0.75,-1.45,0.15,0.88,"frozen",null,"sad"),addViz(g,3,1.15,-1.5,-0.15,0.88,"frozen",null,"open")];
+  return {m,vs};
+},(t,{m,vs})=>{ idlePose(m,t); headShake(m,t,0.24);
+  vs.forEach((v,i)=>{ idlePose(v,t+i); recoil(v,t,55.7+i*0.2,v.g.position.z);
+    v.head.rotation.y=(i%2?-0.32:0.32); });
+  camLerp([0,2.1,8.8,0.1,1.5,-0.2],[0,1.95,8.1,0.1,1.5,0],(t-55.43)/3.23); });
+// F1 58.66-60.17 passo a frente + mao de espera
+shot(58.66,60.17,g=>{ streetEnv(g,true);
+  const m=mascot(); place(m,0,0.35,0,1.16); g.add(m.g); holdPhone(m,1.2,"frozen");
+  const vs=[addViz(g,0,-1.4,-0.7,0.25,0.92,"frozen",null,"sad"),addViz(g,1,1.4,-0.7,-0.25,0.92,"frozen",null,"sad")];
+  return {m,vs};
+},(t,{m,vs})=>{ walkTo(m,t,58.66,59.5,0,0.35,0,1.05);
+  if(t>=59.5){ idlePose(m,t); const k=gestK(t,59.55,0.7);
+    m.armL.rotation.set(-1.45*k,0,-0.25*k); m.g.position.z=1.05; m.g.rotation.y=0; }
+  vs.forEach((v,i)=>{ idlePose(v,t+i); v.head.rotation.x=0.22; });
+  camLerp([0,1.95,7.6,0,1.48,0],[0,1.82,6.8,0,1.5,0.4],(t-58.66)/1.51); });
+// F2 60.17-62.36 CLOSE explica pra camera
+shot(60.17,62.36,g=>{ streetEnv(g,true);
+  const m=mascot(); place(m,-0.2,0.9,0.1,1.26); g.add(m.g); holdPhone(m,1.2,"frozen");
+  return {m};
+},(t,{m})=>{ idlePose(m,t); explain(m,t); m.head.rotation.x=0.02;
+  camLerp([-0.4,1.82,6.3,-0.1,1.55,0.5],[-0.1,1.78,5.9,-0.1,1.55,0.5],(t-60.17)/2.19); });
+// F3 62.36-64.83 aponta celular, vizinhos olham
+shot(62.36,64.83,g=>{ streetEnv(g,true);
+  const m=mascot(); place(m,-0.55,0.85,0.15,1.16); g.add(m.g); holdPhone(m,1.3,"frozen");
+  const vs=[addViz(g,0,0.95,-0.5,-0.35,0.92,"frozen",null,"sad"),addViz(g,2,1.8,-1.2,-0.4,0.88,"frozen",null,"sad")];
+  return {m,vs};
+},(t,{m,vs})=>{ idlePose(m,t); pointLeft(m,t,62.7,0.3);
+  vs.forEach((v,i)=>{ idlePose(v,t+i); v.head.rotation.y=-0.4; v.head.rotation.x=0.25; });
+  camLerp([0.3,1.95,7.4,0.1,1.48,0],[0,1.88,6.9,0.1,1.48,0.2],(t-62.36)/2.47); });
+// F4 64.83-66.55 TELA CHEIA chat: pede nome da empresa
+shot(64.83,66.55,g=>{ const big=appEnv(g,"chat");
+  const m=mascot(); place(m,-0.80,0.7,0.35,1.12); g.add(m.g); holdPhone(m,1.1,"chat");
+  return {m,big};
+},(t,{m,big})=>{ idlePose(m,t); tapPhone(m,t);
+  big.position.y=0.02+Math.sin(t*1.7)*0.03;
+  camLerp([-0.2,1.88,6.9,0.2,1.72,0],[0.1,1.84,6.5,0.2,1.72,0],(t-64.83)/1.72); });
+// F5 66.55-67.78 suporte sumiu: chat vazio, balanca cabeca
+shot(66.55,67.78,g=>{ const big=appEnv(g,"off","...");
+  const m=mascot(); place(m,-0.80,0.75,0.3,1.14); g.add(m.g); holdPhone(m,1.1,"off","...");
+  return {m,big};
+},(t,{m})=>{ idlePose(m,t); headShake(m,t,0.3); m.armL.rotation.set(-0.7,0,-0.8);
+  camLerp([0.1,1.86,6.7,0.2,1.72,0],[-0.15,1.84,6.4,0.1,1.72,0],(t-66.55)/1.23); });
+// F6 67.78-69.29 CLOSE celular apaga
+shot(67.78,69.29,g=>{ streetEnv(g,true);
+  const m=mascot(); place(m,0,0.9,0,1.3); g.add(m.g); const ph=holdPhone(m,1.55,"frozen");
+  return {m,ph};
+},(t,{m,ph})=>{ idlePose(m,t); ph.userData.setScreen(t>68.35?"off":"frozen","0");
+  if(t>68.35){ m.head.rotation.x=0.34; m.torso.rotation.x=0.12; }
+  camLerp([0.25,1.8,5.1,0,1.58,0.5],[0,1.76,4.8,0,1.56,0.5],(t-67.78)/1.51); });
+// F7 69.29-73.68 GRUPO saldos zerando um a um, cabecas baixas
+shot(69.29,73.68,g=>{ streetEnv(g,true);
+  const m=mascot(); place(m,0,0.9,0,1.14); g.add(m.g); holdPhone(m,1.2,"off","0");
+  const a=saldo(m,"3.000"), b=saldo(m,"0","#e63946"); b.visible=false;
+  const vs=[addViz(g,0,-1.35,-0.4,0.25,0.92,"off","0","sad"),addViz(g,1,1.35,-0.4,-0.25,0.92,"off","0","sad"),
+    addViz(g,2,-0.8,-1.4,0.15,0.88,"off","0","sad"),addViz(g,3,0.8,-1.4,-0.15,0.88,"off","0","sad")];
+  const pairs=vs.map((v,i)=>{ const x=saldo(v,["1.500","2.000","900","1.200"][i]);
+    const y=saldo(v,"0","#e63946"); y.visible=false; return {v,x,y,i}; });
+  return {m,a,b,pairs};
+},(t,{m,a,b,pairs})=>{ idlePose(m,t); const z=t>=70.1; a.visible=!z; b.visible=z;
+  if(z){ m.head.rotation.x=0.36; m.torso.rotation.x=0.14; }
+  pairs.forEach(({v,x,y,i})=>{ idlePose(v,t+i); const zz=t>=70.1+(i+1)*0.65;
+    x.visible=!zz; y.visible=zz; if(zz){ v.head.rotation.x=0.42; v.torso.rotation.x=0.16; } });
+  camLerp([0,2.15,9.0,0,1.5,-0.2],[0,1.98,8.2,0,1.48,0],(t-69.29)/4.39); });
+// G1 73.68-77.94 CALCADA: vizinho sentado, mascote anda ate ele e para
+shot(73.68,77.94,g=>{ sidewalkEnv(g);
+  const m=mascot(); place(m,1.7,1.15,0,1.14); g.add(m.g); holdPhone(m,1.15,"off","0");
+  const v=addViz(g,2,-1.15,0.62,0.35,0.95,null,null,"sad"); saldo(v,"0","#e63946");
+  return {m,v};
+},(t,{m,v})=>{ walkTo(m,t,73.68,76.3,1.85,0.35,0.35,1.05);
+  if(t>=76.3){ idlePose(m,t); m.g.position.set(0.35,0,1.05); m.g.rotation.y=-0.35;
+    m.head.rotation.x=0.28; m.armL.rotation.set(-0.6,0,-0.55); }
+  v.g.position.y=-0.10; v.legL.rotation.x=-1.30; v.legR.rotation.x=-1.30;
+  v.torso.rotation.x=0.30; v.head.rotation.x=0.48;
+  v.armL.rotation.set(-0.55,0,-0.25); v.armR.rotation.set(-0.55,0,0.25);
+  camLerp([0.7,2.0,8.2,0.1,1.45,0.2],[0,1.88,7.4,-0.2,1.42,0.3],(t-73.68)/4.26); });
+// G2 77.94-81.16 CLOSE: 20 nao era salario, aponta celular
+shot(77.94,81.16,g=>{ sidewalkEnv(g);
+  const m=mascot(); place(m,-0.25,1.0,0.12,1.24); g.add(m.g); holdPhone(m,1.3,"saldo","20");
+  const v=addViz(g,2,1.35,0.62,-0.3,0.9,null,null,"sad"); return {m,v};
+},(t,{m,v})=>{ idlePose(m,t); pointLeft(m,t,78.4,0.25); headShake(m,t,0.16);
+  v.g.position.y=-0.10; v.legL.rotation.x=-1.30; v.legR.rotation.x=-1.30;
+  v.torso.rotation.x=0.30; v.head.rotation.x=0.48;
+  camLerp([-0.5,1.88,6.8,-0.1,1.55,0.5],[-0.15,1.84,6.4,-0.1,1.55,0.5],(t-77.94)/3.22); });
+// G3 81.16-82.19 anzol: gesto de puxar a linha
+shot(81.16,82.19,g=>{ sidewalkEnv(g);
+  const m=mascot(); place(m,0,1.0,0,1.22); g.add(m.g); holdPhone(m,1.25,"saldo","20");
+  return {m};
+},(t,{m})=>{ idlePose(m,t); const k=gestK(t,81.3,0.85);
+  m.armL.rotation.set(-1.5*k,0,-0.5*k); m.torso.rotation.x=-0.14*k; m.g.position.z=1.0-0.16*k;
+  camLerp([0.3,1.86,6.7,0,1.55,0.5],[0,1.84,6.4,0,1.55,0.5],(t-81.16)/1.03); });
+// G4 82.19-85.14 GRUPO calçada: explica pagam pouco/confiar muito
+shot(82.19,85.14,g=>{ sidewalkEnv(g);
+  const m=mascot(); place(m,0,1.05,0,1.14); g.add(m.g); holdPhone(m,1.15,"off","0");
+  const vs=[addViz(g,0,-1.45,0.15,0.3,0.92,"off","0","sad"),addViz(g,1,1.45,0.15,-0.3,0.92,"off","0","sad"),
+    addViz(g,3,-0.85,-0.75,0.15,0.88,"off","0","sad")];
+  return {m,vs};
+},(t,{m,vs})=>{ idlePose(m,t); explain(m,t);
+  vs.forEach((v,i)=>{ idlePose(v,t+i); v.head.rotation.x=0.30; v.head.rotation.y=(i-1)*0.2; });
+  camLerp([0,2.05,8.6,0,1.48,0],[0,1.92,7.9,0,1.48,0.2],(t-82.19)/2.95); });
+// G5 85.14-90.08 CALCADA fechamento: regra pra camera, vizinho sentado ao lado
+shot(85.14,90.08,g=>{ sidewalkEnv(g);
+  const m=mascot(); place(m,0.42,1.05,-0.06,1.18); g.add(m.g); holdPhone(m,1.15,"off","0");
+  const v=addViz(g,2,-1.2,0.62,0.3,0.92,null,null,"sad"); saldo(v,"0","#e63946");
+  return {m,v};
+},(t,{m,v})=>{ idlePose(m,t);
+  if(t<87.6) explain(m,t); else { pointLeft(m,t,87.7,0.2); m.head.rotation.x=0.0; }
+  v.g.position.y=-0.10; v.legL.rotation.x=-1.30; v.legR.rotation.x=-1.30;
+  v.torso.rotation.x=0.30; v.head.rotation.x=0.48;
+  v.armL.rotation.set(-0.55,0,-0.25); v.armR.rotation.set(-0.55,0,0.25);
+  camLerp([0,1.95,7.8,0,1.5,0.2],[0.2,1.86,7.2,0.1,1.52,0.4],(t-85.14)/4.94); });
+// G6 90.08-92.28 CLOSE plano era voce: aponta camera, depois pra si
+shot(90.08,92.28,g=>{ sidewalkEnv(g);
+  const m=mascot(); place(m,0,1.05,0,1.28); g.add(m.g); holdPhone(m,1.15,"off","0");
+  return {m};
+},(t,{m})=>{ idlePose(m,t);
+  if(t<91.2){ const k=gestK(t,90.35,0.8); m.armL.rotation.set(-1.55*k,0,-0.15*k); }
+  else { const k=gestK(t,91.25,0.8); m.armL.rotation.set(-0.85*k,0.5*k,-0.95*k); m.head.rotation.x=0.18*k; }
+  camLerp([0.35,1.88,6.6,0,1.58,0.5],[0,1.86,6.25,0,1.58,0.5],(t-90.08)/2.2); });
+// G7 92.28-95.57 pergunta bracos abertos (celular na mao direita), recuado
+shot(92.28,95.57,g=>{ sidewalkEnv(g);
+  const m=mascot(); place(m,0,1.0,0,1.16); g.add(m.g); holdPhone(m,1.15,"saldo","20");
+  const vs=[addViz(g,0,-1.55,0.0,0.3,0.9,"off","0","sad"),addViz(g,1,1.55,0.0,-0.3,0.9,"off","0","sad")];
+  return {m,vs};
+},(t,{m,vs})=>{ idlePose(m,t); const k=gestK(t,92.55,1.0);
+  m.armL.rotation.set(-0.35*k,0,-1.05*k);
+  m.armR.rotation.set(-0.55-0.55*k,0,-0.30+1.15*k); // braco do celular abre junto, conectado
+  m.head.rotation.x=-0.06*k;
+  vs.forEach((v,i)=>{ idlePose(v,t+i); v.head.rotation.x=0.32; });
+  camLerp([0,1.95,7.9,0,1.5,0.2],[0,1.9,8.3,0,1.52,0.3],(t-92.28)/3.29); });
 
-// ---- B mercado: etiqueta igual, pacote menor na mao ----
-const sB=newScene(); marketEnv(sB);
-const mB=mascot(); place(mB,-0.55,0.8,0.12,1.16); sB.add(mB.g); const pkB=holdPack(mB,0x8a4a2a,0xd62828,0.92);
-priceTag(sB,1.25,1.72,-0.85,"R$ 20",1.25);
-const pkShelfB=pack(0x8a4a2a,0xd62828); pkShelfB.position.set(1.25,0.62,-1.05); pkShelfB.scale.setScalar(0.92); sB.add(pkShelfB);
-const pkShelfB2=pack(0x6a3a8c,0xf2c230); pkShelfB2.position.set(1.95,0.62,-1.15); pkShelfB2.scale.setScalar(0.9); sB.add(pkShelfB2);
-function animB(t){ idle(mB,t);
-  const weighing=t>=16.46;
-  armsPack(mB,t,weighing?5:1);
-  if(weighing){ mB.armR.rotation.x=-0.55+Math.sin(t*4.2)*0.16; mB.head.rotation.z=Math.sin(t*2.2)*0.07; }
-  mB.g.position.x=-0.55+Math.sin((t-SC.B)*0.7)*0.10;
-  mB.legL.rotation.x=Math.sin(t*3.2)*0.26; mB.legR.rotation.x=-Math.sin(t*3.2)*0.26;
-  camLerp([0,1.78,6.9,0,1.46,0.2],[0,1.68,6.0,0,1.44,0.4],(t-SC.B)/(SC.C-SC.B)); }
-
-// ---- C cozinha: antigo x novo lado a lado na mesa ----
-const sC=newScene(); kitchenEnv(sC); table(sC,0.15,0.45,2.7);
-const mC=mascot(); place(mC,-0.92,0.85,0.35,1.08); sC.add(mC.g);
-const pkOldC=pack(0x8a4a2a,0xd62828); pkOldC.position.set(0.05,0.92,0.45); pkOldC.scale.setScalar(1.12); sC.add(pkOldC);
-const pkNewC=pack(0x8a4a2a,0xd62828); pkNewC.position.set(0.88,0.92,0.45); pkNewC.scale.setScalar(0.86); sC.add(pkNewC);
-function animC(t){ idle(mC,t); const ph=phraseIdx(t,[19.38,22.57,24.46,26.28]);
-  armsPack(mC,t,[3,1,5,4][ph]);
-  mC.armR.rotation.set(-0.35-Math.sin(t*2.4)*0.10,0,0.95+ph*0.12); // aponta pacotes p/ fora, circulo inteiro
-  mC.head.rotation.y=[0.15,0.42,0.55,0.30][ph]+Math.sin(t*1.1)*0.08;
-  mC.torso.rotation.y=[0,0.14,0.20,0.08][ph]; mC.g.position.x=-0.92+[0,0.10,0.16,0.06][ph];
-  const bounce=t>=24.76?Math.abs(Math.sin((t-24.76)*5))*0.05*Math.max(0,1-(t-24.76)/1.6):0;
-  pkOldC.position.y=0.92+bounce; pkNewC.position.y=0.92+bounce*0.6;
-  varyCam(t,[19.38,22.57,24.46,26.28],[0,1.76,6.7,0.05,1.41,0.3]); }
-
-// ---- D balanca 500 x 400, conta 40 -> 50, +25% ----
-const sD=newScene(); kitchenEnv(sD); table(sD,0,0.35,3.1);
-const mD=mascot(); place(mD,-0.92,0.95,0.30,1.06); sD.add(mD.g);
-const scD=scaleProp(sD,0.35,0.92,0.30,0.92);
-const pkD=pack(0x8a4a2a,0xd62828); pkD.scale.setScalar(0.80); sD.add(pkD);
-priceTag(sD,1.42,1.85,-0.35,"R$ 20",1.05);
-function animD(t){ idle(mD,t); const ph=phraseIdx(t,[28.07,30.99,32.26,34.88,36.57,38.30,40.75,42.28,45.20]);
-  armsPack(mD,t,[1,4,3,1,5,3,1,2,4][ph]);
-  mD.armR.rotation.set(-0.30-Math.abs(Math.sin(t*2.2))*0.22,0,0.90+(ph%3)*0.16); // aponta balanca p/ fora
-  mD.head.rotation.y=[0.45,0.50,0.25,0.10,0.05,0.35,0.45,0.15,0.0][ph];
-  mD.torso.rotation.y=[0.16,0.18,0.08,0,0,0.10,0.14,0.04,0][ph];
-  mD.g.position.x=-0.92+[0,0.08,0.04,-0.04,0,0.08,0.12,0.04,-0.04][ph];
-  mD.g.position.y=ph===7?Math.abs(Math.sin(t*4.5))*0.05:0;
-  // antigo na balanca ate 30.99, depois o novo (menor) no mesmo lugar
-  const isNew=t>=30.99;
-  pkD.scale.setScalar(isNew?0.64:0.80);
-  pkD.position.set(0.35,2.42,0.20);
-  const target=isNew?0.55:-0.75;
-  scD.userData.needle.rotation.z=lerp(scD.userData.needle.rotation.z,target,0.5);
-  if(t<28.4) scD.userData.needle.rotation.z=-0.75;
-  varyCam(t,[28.07,30.99,32.26,34.88,36.57,38.30,40.75,42.28,45.20],[0,1.80,6.8,0.05,1.47,0.3]); }
-
-// ---- E vizinha sorrindo + prateleira inteira encolhendo ----
-const sE=newScene(); marketEnv(sE);
-const mE=mascot(); place(mE,-0.82,0.85,0.28,1.10); sE.add(mE.g); holdPack(mE,0x8a4a2a,0xd62828,0.88);
-const vE=vizinha("laugh"); place(vE,1.02,0.55,-0.22,1.02); sE.add(vE.g); const pkVE=holdPack(vE,0x8a4a2a,0xd62828,0.88);
-priceTag(sE,0.05,2.05,-1.15,"R$ 20",1.0);
-// chocolate, sabao, biscoito genericos na prateleira central
-const itemsE=[[0x5e3018,0xf2c230,-0.72,56.35],[0x3d8fd6,0xffffff,0.0,58.27],[0xf28c38,0xd62828,0.72,59.93]]
- .map(([c,b,x,when])=>{ const p=pack(c,b); p.position.set(x,0.95,-1.05); p.scale.setScalar(0.78); sE.add(p);
-   priceTag(sE,x,0.72,-0.82,"R$ 20",0.62); return {p,when}; });
-box(2.3,0.08,0.55,MT(woodTex),0,0.92,-1.05,sE,0.02);
-function animE(t){ idle(mE,t); const ph=phraseIdx(t,[47.92,51.10,53.96,56.35,58.27,59.93,61.79]);
-  armsPack(mE,t,[4,3,1,1,5,1,3][ph]);
-  mE.head.rotation.y=[0.48,0.40,0.05,-0.15,0.05,0.22,0.0][ph];
-  mE.torso.rotation.y=[0.18,0.14,0,-0.08,0,0.08,0][ph];
-  mE.g.position.x=-0.82+[0,0.06,-0.06,-0.14,-0.06,0.04,0][ph];
-  idle(vE,t+1); armsPack(vE,t+1,ph<2?2:ph<5?4:3); vE.g.position.y=ph<2?Math.abs(Math.sin(t*4.6))*0.04:0;
-  vE.head.rotation.y=[-0.3,-0.2,0.15,0.3,0.2,0.35,0.1][ph];
-  itemsE.forEach(({p,when})=>{ const sh=1-0.24*ease((t-when)/0.9); p.scale.setScalar(0.78*sh); });
-  varyCam(t,[47.92,51.10,53.96,56.35,58.27,59.93,61.79],[0,1.78,7.0,0,1.45,0.3]); }
-
-// ---- F calendario, fila encolhendo, mecanismo, quem paga ----
-const sF=newScene(); kitchenEnv(sF); table(sF,0.25,0.30,3.2);
-const mF=mascot(); place(mF,-0.92,0.95,0.30,1.08); sF.add(mF.g);
-const calF=new THREE.Group(); calF.position.set(1.35,1.95,-0.75); sF.add(calF);
-box(0.95,1.15,0.07,0xffffff,0,0,0,calF,0.04); box(0.95,0.26,0.08,0xd62828,0,0.46,0,calF,0.03);
-const calHead=label("2026","#ffffff",0.55); calHead.position.set(0,0.46,0.06); calF.add(calHead);
-const calTex=canvasTex(512,480,(c,w,h)=>{ c.fillStyle="#fff6d8"; c.fillRect(0,0,w,h);
-  c.fillStyle="#1d3a8f"; c.font="900 54px 'DejaVu Sans',Arial"; c.textAlign="center";
-  c.fillText("JAN  FEV  MAR",w/2,58); c.font="700 34px 'DejaVu Sans',Arial"; c.fillStyle="#333";
-  let d=1; for(let r=0;r<5;r++) for(let col=0;col<7;col++){ const x=48+col*70,y=128+r*68;
-    if(d<=31) c.fillText(String(d),x,y);
-    if(d<=18){ c.strokeStyle="#d62828"; c.lineWidth=7; c.beginPath();
-      c.moveTo(x-20,y-26); c.lineTo(x+20,y+10); c.moveTo(x+20,y-26); c.lineTo(x-20,y+10); c.stroke(); } d++; } });
-const pageF=new THREE.Mesh(new THREE.PlaneGeometry(0.88,0.82),MT(calTex,0.7));
-pageF.geometry.translate(0,-0.41,0); pageF.position.set(0,0.31,0.06); pageF.castShadow=true; calF.add(pageF);
-const rowF=[0,1,2,3].map(i=>{ const p=pack(0x8a4a2a,0xd62828);
-  p.position.set(-0.55+i*0.62,0.92,0.35); p.scale.setScalar(0.92-i*0.10); sF.add(p); return p; });
-priceTag(sF,-0.55,2.10,-0.55,"R$ 20",0.95);
-function animF(t){ idle(mF,t); const ph=phraseIdx(t,[64.18,68.96,71.55,74.07,78.05]);
-  armsPack(mF,t,[1,4,3,1,5][ph]);
-  mF.armR.rotation.set(-0.35-Math.abs(Math.sin(t*2.0))*0.18,0,0.95+(ph%2)*0.22); // aponta calendario/fila p/ fora
-  mF.head.rotation.y=[0.48,0.30,0.05,0.28,0.0][ph];
-  mF.torso.rotation.y=[0.18,0.10,0,0.12,0][ph];
-  mF.g.position.x=-0.92+[0,0.06,-0.04,0.08,0][ph];
-  const flip=((t-SC.F)*0.55)%1; pageF.rotation.x=-flip*2.4*(t<71.55?1:0.25);
-  rowF.forEach((p,i)=>{ const sh=1-0.16*ease((t-64.18-i*1.1)/1.2); p.scale.setScalar((0.92-i*0.10)*sh); });
-  varyCam(t,[64.18,68.96,71.55,74.07,78.05],[0,1.79,6.9,0.05,1.46,0.3]); }
-
-// ---- G payoff mercado: compara, pega o maior, regra e pergunta ----
-const sG=newScene(); marketEnv(sG,true);
-const mG=mascot(); place(mG,-0.42,0.80,0.10,1.14); sG.add(mG.g); const pkG=holdPack(mG,0x8a4a2a,0xd62828,0.88);
-const vG=vizinha("smile"); place(vG,1.18,0.35,-0.28,0.98); sG.add(vG.g); holdPack(vG,0x8a4a2a,0xd62828,0.86);
-priceTag(sG,0.55,1.80,-0.75,"R$ 20",1.1);
-const pkBigG=pack(0x6a3a8c,0xf2c230); pkBigG.position.set(0.55,0.55,-0.95); pkBigG.scale.setScalar(1.10); sG.add(pkBigG);
-const pkSmallG=pack(0x8a4a2a,0xd62828); pkSmallG.position.set(-1.35,0.55,-0.95); pkSmallG.scale.setScalar(0.84); sG.add(pkSmallG);
-function animG(t){ idle(mG,t);
-  const ask=ease((t-94.74)/0.7), picked=ease((t-84.75)/0.9);
-  if(ask>0){ mG.armL.rotation.set(-0.30*ask,0,-0.95*ask); mG.armR.rotation.set(-0.30*ask,0,0.95*ask);
-    mG.head.rotation.x=-0.05*ask; mG.head.rotation.y=0; }
-  else { armsPack(mG,t,t<84.75?1:2); mG.head.rotation.y=t<84.75?0.28:0.05; }
-  pkG.scale.setScalar(0.78*(0.88+0.30*picked));       // pacote na mao vira o maior
-  pkBigG.visible=picked<0.55;
-  idle(vG,t+1); armsPack(vG,t+1,t>=84.75?2:3); vG.head.rotation.y=-0.25;
-  camLerp([0,1.84,7.5,0,1.48,0.2],[0,1.74,7.0,0,1.46,0.4],(t-SC.G)/(SC.END-SC.G)); }
-
-const TIMELINE=[[SC.A,SC.B,sA,animA],[SC.B,SC.C,sB,animB],[SC.C,SC.D,sC,animC],
- [SC.D,SC.E,sD,animD],[SC.E,SC.F,sE,animE],[SC.F,SC.G,sF,animF],[SC.G,SC.END,sG,animG]];
 function render3D(t){
   for(const [a,b,g,fn] of TIMELINE){ const on=t>=a&&(t<b||(b===SC.END&&t<=b)); g.visible=on; if(on) fn(t); }
   renderer.render(scene,camera);
 }
-// ===== legenda palavra por palavra + inserts (tempos por silencios -38dB + proporcao) =====
+// ===== legenda palavra por palavra + inserts =====
 const SENT=[
- [0.00,"Nessa cidade, o pacote de café perdeu 100 gramas e o preço não baixou nem um centavo."],
- [5.90,"O aumento veio escondido no tamanho."],[8.88,"Eu quase paguei sem perceber."],
- [10.75,"Fui ao mercado comprar o café de sempre."],[13.66,"A etiqueta marcava os mesmos 20 reais."],
- [16.74,"Peguei o pacote e senti ele menor na mão."],[19.38,"Em casa, eu tinha guardado o pacote antigo."],
- [22.57,"Coloquei um do lado do outro."],[24.46,"O antigo era maior."],[26.28,"O novo tinha encolhido."],
- [28.07,"Na balança, o antigo marcava 500 gramas."],[30.99,"O novo, só 400."],
- [32.26,"Cem gramas tinham sumido."],[34.88,"Mas o preço continuava 20 reais."],
- [36.57,"Fiz a conta ali mesmo."],[38.30,"Antes, o quilo saía por 40 reais."],
- [40.75,"Agora, saía por 50."],[42.28,"Cada grama ficou 25 por cento mais cara."],
- [45.20,"E ninguém tinha aumentado a etiqueta."],[47.92,"Minha vizinha pegou o mesmo pacote sorrindo."],
- [51.10,"Ela achou que o preço não tinha subido."],[53.96,"Olhei para a prateleira inteira."],
- [56.35,"O chocolate estava menor."],[58.27,"O sabão estava menor."],[59.93,"O biscoito estava menor."],
- [61.79,"Tudo com o mesmo preço de antes."],
- [64.18,"Comprando um por mês, em um ano você perde mais de um quilo de café."],
- [68.96,"E paga como se tivesse levado tudo."],[71.55,"Foi aí que eu entendi o mecanismo."],
- [74.07,"A empresa protege o lucro sem assustar você na etiqueta."],
- [78.05,"Quem paga a conta é quem não lê o peso."],
- [80.90,"Voltei para a prateleira e comparei o preço por quilo."],
- [84.75,"Peguei o pacote maior, pelo mesmo dinheiro."],
- [87.87,"Regra: preço igual com pacote menor é aumento disfarçado."],
- [91.92,"Compara sempre o preço por quilo."],[94.74,"Qual produto encolheu na sua casa?"]];
-const KW=new Set(["cidade,","pacote","café","perdeu","100","gramas","preço","baixou","centavo.",
- "aumento","escondido","tamanho.","quase","paguei","perceber.","mercado","comprar","sempre.",
- "etiqueta","marcava","mesmos","20","reais.","Peguei","senti","menor","mão.","casa,","guardado",
- "antigo.","Coloquei","lado","outro.","maior.","novo","encolhido.","balança,","500","400.",
- "Cem","sumido.","continuava","conta","ali","mesmo.","Antes,","quilo","saía","40","Agora,","50.",
- "grama","ficou","25","cento","mais","cara.","ninguém","aumentado","vizinha","mesmo","sorrindo.",
- "achou","subido.","Olhei","prateleira","inteira.","chocolate","sabão","biscoito","Tudo","antes.",
- "Comprando","mês,","ano","perde","quilo","paga","levado","tudo.","entendi","mecanismo.",
- "empresa","protege","lucro","assustar","Quem","conta","lê","peso.","Voltei","comparei","maior,",
- "dinheiro.","Regra:","igual","aumento","disfarçado.","Compara","sempre","Qual","produto","encolheu"]);
+ [0.00,"Nesse bairro, um trabalho no celular pagou 20 reais no primeiro dia e roubou 3 mil no terceiro."],
+ [6.65,"O pagamento pequeno era a isca."],[8.92,"Eu quase depositei também."],
+ [10.84,"Chegou uma mensagem no meu celular."],[13.38,"Curtir vídeos, cumprir tarefas, receber todo dia."],
+ [16.88,"Sem chefe, sem sair de casa."],[18.94,"No primeiro dia, eu curti dez vídeos."],
+ [21.61,"E os 20 reais caíram de verdade."],[23.94,"Sobre a minha cabeça, o saldo apareceu: 20."],
+ [27.10,"Mostrei para os vizinhos."],[28.95,"Em uma hora, metade da rua estava curtindo vídeo."],
+ [32.45,"Aí veio a tarefa maior."],[34.17,"Para desbloquear, precisava depositar 100 reais."],
+ [37.60,"Eu hesitei."],[38.49,"Mas o suporte respondeu na hora, sem nome, sem foto, sem CNPJ."],
+ [42.88,"Depositei os 100."],[44.18,"E voltou 130 na tela."],
+ [45.76,"O saldo sobre a minha cabeça subiu."],[48.30,"Os vizinhos depositaram também."],
+ [50.56,"No terceiro dia, o saldo marcava 3 mil."],[53.38,"Fui sacar."],[54.20,"E a tela travou."],
+ [55.43,"Para liberar o saque, pediram mais mil reais."],[58.66,"Foi aí que eu parei."],
+ [60.17,"Trabalho de verdade paga você."],[62.36,"Esse pedia para eu pagar primeiro."],
+ [64.83,"Pedi o nome da empresa."],[66.55,"O suporte sumiu."],[67.78,"O aplicativo fechou."],
+ [69.29,"E o saldo sobre a minha cabeça zerou na frente da rua inteira."],
+ [73.68,"Na minha rua, teve vizinho que perdeu o dinheiro do aluguel."],
+ [77.94,"Os 20 reais do primeiro dia não eram salário."],[81.16,"Eram o anzol."],
+ [82.19,"Eles pagam pouco para você confiar muito."],
+ [85.14,"Regra: trabalho que pede dinheiro para você trabalhar não é trabalho."],
+ [90.08,"É o plano, e o plano era você."],[92.28,"Você teria depositado depois de receber os 20?"]];
+const KW=new Set(["bairro,","trabalho","celular","pagou","20","reais","roubou","3","mil","isca.",
+ "depositei","mensagem","Curtir","vídeos,","tarefas,","receber","chefe,","dez","caíram","verdade.",
+ "saldo","apareceu:","20.","vizinhos.","metade","rua","curtindo","tarefa","maior.","desbloquear,",
+ "depositar","100","hesitei.","suporte","nome,","foto,","CNPJ.","Depositei","100.","voltou","130",
+ "tela.","subiu.","depositaram","terceiro","marcava","sacar.","travou.","liberar","saque,","pediram",
+ "mil","parei.","Trabalho","verdade","paga","você.","pagar","primeiro.","empresa.","sumiu.",
+ "aplicativo","fechou.","zerou","frente","inteira.","perdeu","dinheiro","aluguel.","salário.",
+ "anzol.","pagam","pouco","confiar","muito.","Regra:","pede","trabalhar","plano,","plano","era",
+ "depositado","receber"]);
 const root=document.getElementById("root");
 function addClip(cls,start,dur,html,track){
   const div=document.createElement("div"); div.className="clip "+cls;
@@ -867,15 +1086,10 @@ SENT.forEach(([start,line],si)=>{
   words.forEach((w,i)=>{ const d=(end-start)*weights[i]/total;
     addClip("caption",cur,d,KW.has(w)?`<span class="kw">${w}</span>`:w,50); cur+=d; });
 });
-// inserts de numero na palavra exata, sem duplicar a etiqueta 3D
-addClip("insert left low2",2.65,2.10,"−100 g",55);
-addClip("insert left low2",15.15,1.55,"R$ 20",55);
-addClip("insert left low2",29.95,1.15,"500 g",55);
-addClip("insert left low2",31.55,1.15,"400 g",55);
-addClip("insert left low2",39.95,1.20,"R$ 40",55);
-addClip("insert left low2",41.55,1.20,"R$ 50",55);
-addClip("insert left low2",42.95,1.90,"+25%",55);
-addClip("insert wide",67.35,1.90,"−1,2 kg/ano",55);
+addClip("insert left",2.55,2.20,"R$ 20",55);
+addClip("insert",5.05,1.55,"R$ 3 MIL",55);
+addClip("insert left",35.75,1.70,"R$ 100",55);
+addClip("insert low",56.95,1.65,"R$ 1.000",55);
 const proxy={t:0};
 const tl=gsap.timeline({paused:true});
 tl.to(proxy,{t:SC.END,duration:SC.END,ease:"none",onUpdate:()=>render3D(proxy.t)},0);
